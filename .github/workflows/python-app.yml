@@ -1,0 +1,41 @@
+name: Python Application CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Langkah 1: Checkout kode repositori
+      # Mengunduh kode dari repositori Anda ke runner
+      - name: Check out repository code
+        uses: actions/checkout@v4
+        with:
+          # Penting! Repositori Anda menggunakan Git LFS untuk 'model.h5'.
+          # Opsi 'lfs: true' akan memastikan file besar tersebut diunduh dengan benar.
+          lfs: true
+
+      # Langkah 2: Setup Python
+      # Menginstal versi Python yang diinginkan (misalnya 3.9)
+      - name: Set up Python 3.9
+        uses: actions/setup-python@v4
+        with:
+          python-version: 3.9
+
+      # Langkah 3: Install dependencies
+      # Menginstal semua pustaka yang ada di requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      
+      # Langkah 4: Menjalankan tes dengan pytest
+      # Pytest akan otomatis menemukan dan menjalankan file 'test_*.py'
+      - name: Run tests with pytest
+        run: |
+          pytest
